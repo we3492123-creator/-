@@ -219,8 +219,7 @@
       <div class="media-actions">
         <label class="upload-label">＋ 쇼릴 썸네일 이미지<input type="file" id="showreelImageUpload" accept="image/*"></label>
         <label class="upload-label">＋ 쇼릴 영상 파일<input type="file" id="showreelUpload" accept="video/*"></label>
-        <button class="small-btn" id="showreelLinkSet">외부 링크 설정</button><a class="small-btn hidden" id="showreelExternal" href="#" target="_blank" rel="noopener">외부 영상 보기 ↗</a>
-        <button class="small-btn" id="removeShowreel">영상 비우기</button>
+        <button class="small-btn" id="showreelLinkSet">외부 링크 설정</button><a class="small-btn" id="showreelExternal" href="https://www.youtube.com/watch?v=WnlZt_Z4g7Q" data-url="https://www.youtube.com/watch?v=WnlZt_Z4g7Q" target="_blank" rel="noopener">외부 영상 보기 ↗</a>
       </div>
       <div class="showreel-size-controls"><label>박스 너비 <input type="range" id="showreelWidth" min="55" max="100" value="100"><span id="showreelWidthValue">100%</span></label><label>박스 높이 <input type="range" id="showreelHeight" min="30" max="85" value="56"><span id="showreelHeightValue">56vh</span></label></div>
       <p class="note">추천: MP4(H.264) · 1920×1080 · 16:9. 업로드한 파일은 현재 브라우저에서 미리보기로 표시됩니다.</p>
@@ -612,6 +611,27 @@
   try { applySettings(JSON.parse(localStorage.getItem('portfolioSettings_v1')||'{}')); }catch(e){}
   setEditMode(false);
 })();
+
+  function exportUpdatedHtml() {
+    saveText(true);
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector('body')?.classList.remove('editing', 'dragging-layout');
+    clone.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
+    clone.querySelectorAll('[data-media-key]').forEach(el => {
+      if ((el.getAttribute('src') || '').startsWith('blob:')) el.removeAttribute('src');
+      if ((el.getAttribute('href') || '').startsWith('blob:')) el.setAttribute('href', '#');
+    });
+    const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }<button class="tool-btn secondary" id="downloadHtmlBtn" type="button">HTML 저장</button>
+  $('#downloadHtmlBtn')?.addEventListener('click', exportUpdatedHtml);
+  
 </script>
 </body>
 </html>
