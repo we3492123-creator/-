@@ -511,7 +511,7 @@
     if(element.dataset.mediaKey){const db=await dbPromise;await new Promise(resolve=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').delete(element.dataset.mediaKey);tx.oncomplete=resolve;tx.onerror=resolve;});delete element.dataset.mediaKey;}
     if(element.tagName==='VIDEO'){element.pause();element.removeAttribute('src');element.load();}else element.removeAttribute('src');
   }
-  $('#profileUpload').addEventListener('change', e => {
+ $('#profileUpload')?.addEventListener('change', e => {
     const f = e.target.files[0]; if (f) {setLocalMedia(f, $('#profileImage'));$('#aboutImage').src=$('#profileImage').src;}
   });
   $('#backgroundUpload').addEventListener('change', e => { const f=e.target.files[0]; if(f){ const v=$('#backgroundVideo'); setLocalMedia(f,v); v.classList.remove('hidden'); $('#profileImage').classList.add('hidden'); v.load(); } });
