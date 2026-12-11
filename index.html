@@ -130,6 +130,31 @@ a.motion-spin {
   @keyframes slideMotion { to { transform:translateX(22px); } }
   @keyframes pulseMotion { to { transform:scale(1.06); } }
   @keyframes spinMotion { to { transform:rotate(360deg); } }
+  /* Cut With Rhythm : 오른쪽 슬라이드 3초 */
+.motion-slide-3s {
+  display: inline-block;
+  animation: slideMotion 3s ease-in-out infinite alternate;
+}
+
+/* Showreel, Works, About Me, Tools & Skills, Thank You : Pulse 3초 */
+.motion-pulse-3s {
+  display: inline-block;
+  animation: pulseMotion 3s ease-in-out infinite alternate;
+}
+
+/* 지정 텍스트 : Blink 3초 */
+@keyframes blinkCycle3s {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .38;
+  }
+}
+
+.motion-blink-3s {
+  animation: blinkCycle3s 3s ease-in-out infinite;
+}
   #thanks h2 { font-size:clamp(60px,12vw,150px); }
   .hero-media img { width:100%; height:100%; object-fit:cover; filter:brightness(.58); }
   .hero-media:after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#0006,transparent 70%),linear-gradient(0deg,#0009,transparent 45%); }
@@ -163,13 +188,23 @@ a.motion-spin {
   .work-thumb { aspect-ratio:4/3; background:#1a1a1a; overflow:hidden; position:relative; }
   .work-thumb img, .work-thumb video { width:100%; height:100%; object-fit:cover; display:block; }
   .work-thumb .thumb-placeholder { height:100%; display:grid; place-items:center; color:#777; font:11px monospace; text-align:center; padding:10px; }
-  .work-meta { display:flex; justify-content:space-between; gap:8px; margin-top:10px; font:9px/1.5 monospace; color:#aaa; }
+  .work-meta {
+  display: none !important;
+}
   .work-card h3 { font-size:18px;line-height:1.2;font-family:var(--site-font,Georgia),"Noto Sans KR",sans-serif;margin:5px 0 6px; }
   .work-card p { font-size:11px; line-height:1.5; color:#999; margin:0; }
   .work-controls { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; }
   .small-btn { border:1px solid #555; background:transparent; color:#ddd; padding:8px 10px; font-size:10px; }
   .small-btn:hover { background:#222; }
-  .footer { display:flex; justify-content:space-between; gap:20px; padding-top:32px; color:#777; font:10px monospace; }
+  .footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 10em;
+  padding-top: 0;
+  color: #777;
+  font: 10px monospace;
+}
   body { font-family:var(--site-font,Arial),"Noto Sans KR",sans-serif; }
   .page:not(.hero) { isolation:isolate; }
   #showreel { background:radial-gradient(ellipse at 80% 20%,#273442 0,transparent 45%),#090c10; }
@@ -221,7 +256,7 @@ body:not(.editing) [contenteditable="true"] {
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#home" contenteditable="true" data-edit>SEULGI KIM / PORTFOLIO</a>
+  <a class="brand motion-blink-3s" href="#home" contenteditable="true" data-edit>SEULGI KIM / PORTFOLIO</a>
   <nav class="nav" aria-label="주요 메뉴">
     <a href="#home" class="active">01 HOME</a>
     <a href="#showreel">02 Showreel</a>
@@ -236,20 +271,20 @@ body:not(.editing) [contenteditable="true"] {
     <div class="hero-media"><img id="profileImage" class="hidden" alt="프로필 배경 이미지"><video id="backgroundVideo" class="hidden" muted autoplay loop playsinline></video><iframe id="heroYoutubeBg" class="hero-youtube-bg" src="https://www.youtube.com/embed/Yt2jXuj9_-w?autoplay=1&amp;mute=1&amp;controls=0&amp;loop=1&amp;playlist=Yt2jXuj9_-w&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;iv_load_policy=3&amp;disablekb=1" title="Portfolio background video" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     <div class="hero-content">
       <div class="eyebrow" contenteditable="true" data-edit>VIDEO EDITING · MOTION GRAPHICS</div>
-      <h1 class="motion-text" contenteditable="true" data-edit>Cut<br>With Rhythm</h1>
+      <h1 class="motion-slide-3s" contenteditable="true" data-edit>Cut<br>With Rhythm</h1>
       <p class="hero-sub" contenteditable="true" data-edit>브랜드의 결을 살린 감각적인 모션과 스토리텔링으로 시선이 머무는 영상을 만듭니다.</p>
       <div class="media-actions">
         <a class="upload-label" href="#works">작품 보러가기 ↘</a>
       </div>
     </div>
-    <div class="hero-bottom"><span contenteditable="true" data-edit></span><span contenteditable="true" data-edit>SCROLL TO EXPLORE ↓</span></div>
+    <div class="hero-bottom"><span contenteditable="true" data-edit></span><span class="motion-blink-3s" contenteditable="true" data-edit>SCROLL TO EXPLORE ↓</span></div>
   </section>
 
   <!-- PAGE 02: 쇼릴 영상을 업로드하세요. -->
   <section class="page" id="showreel">
     <div class="showreel-layout">
     <div class="section-head">
-      <div><div class="eyebrow" contenteditable="true" data-edit>02 / SELECTED REEL</div><h2 contenteditable="true" data-edit>Showreel</h2></div>
+      <div><div class="eyebrow" contenteditable="true" data-edit>02 / SELECTED REEL</div><h2 class="motion-pulse-3s" contenteditable="true" data-edit>Showreel</h2>
       <p contenteditable="true" data-edit>브이로그, 무드 필름, AI 숏폼, AI 가상 광고까지 기획과 촬영, 색보정, 모션그래픽, 사운드 등 다양한 제작 과정을 거쳐 완성한 작업들을 담았습니다.</p>
     </div>
     <div class="showreel-wrap">
@@ -269,7 +304,7 @@ body:not(.editing) [contenteditable="true"] {
   <!-- PAGE 03: 카드의 제목/설명은 편집 모드에서 수정하고, 각 카드에 이미지 또는 영상을 넣으세요. -->
   <section class="page" id="works">
     <div class="works-title">
-      <div><div class="eyebrow" contenteditable="true" data-edit>03 / SELECTED PROJECTS</div><h2 contenteditable="true" data-edit>Works</h2></div>
+      <div><div class="eyebrow" contenteditable="true" data-edit>03 / SELECTED PROJECTS</div><h2 class="motion-pulse-3s" contenteditable="true" data-edit>Works</h2>
       <div class="filters" aria-label="작품 필터">
         <button class="active" data-filter="all">All</button><button data-filter="editing">Video Editing</button><button data-filter="motion">Motion Graphics</button><button data-filter="ad">Commercial</button>
       </div>
@@ -316,7 +351,10 @@ body:not(.editing) [contenteditable="true"] {
         <h3 contenteditable="true" data-edit>지옥의 문 (Hell Gate)</h3><p contenteditable="true" data-edit>Personal Project · AI Information Shorts (39s)</p>
       </article>
     </div>
-    <div class="footer"><span contenteditable="true" data-edit>SEULGI KIM — VIDEO EDITOR / MOTION GRAPHICS</span><span contenteditable="true" data-edit>THANK YOU FOR WATCHING ↗</span></div>
+    <div class="footer">
+  <span class="motion-blink-3s" contenteditable="true" data-edit>SEULGI KIM — VIDEO EDITOR / MOTION DESIGNER</span>
+  <span class="motion-blink-3s" contenteditable="true" data-edit>THANK YOU FOR WATCHING ↗</span>
+</div>
   </section>
 </main>
 
@@ -324,13 +362,13 @@ body:not(.editing) [contenteditable="true"] {
  <div class="about-layout">
   <div class="about-photo-wrap"><img id="aboutImage" class="about-photo" alt="포트폴리오 이미지" src="./Unknown.png"></div>
   <div class="about-copy">
-  <div class="eyebrow" contenteditable="true" data-edit>04 / ABOUT & CONTACT</div><h2 contenteditable="true" data-edit>About Me</h2>
+  <div class="eyebrow" contenteditable="true" data-edit>04 / ABOUT & CONTACT</div><h2 class="motion-pulse-3s" contenteditable="true" data-edit>About Me</h2>
   <p contenteditable="true" data-edit>영상의 흐름과 움직임으로 브랜드와 사람의 이야기를 전합니다. ✦</p>
   <div class="about-grid">
     <div class="about-card"><strong>NAME</strong><span contenteditable="true" data-edit>SEULGI KIM</span></div>
     <div class="about-card"><strong>EMAIL</strong><span contenteditable="true" data-edit>we3492@naver.com</span></div>
   </div>
-  <div class="skills-area"><h3 contenteditable="true" data-edit>Tools &amp; Skills</h3><div class="skill-list">
+  <div class="skills-area"><h3 class="motion-pulse-3s" contenteditable="true" data-edit>Tools &amp; Skills</h3><div class="skill-list">
     <span class="skill-chip"><i aria-hidden="true">🎬</i><b contenteditable="true" data-edit>Premiere Pro</b></span>
     <span class="skill-chip"><i aria-hidden="true">✦</i><b contenteditable="true" data-edit>After Effects</b></span>
     <span class="skill-chip"><i aria-hidden="true">🎨</i><b contenteditable="true" data-edit>Photoshop</b></span>
@@ -341,7 +379,14 @@ body:not(.editing) [contenteditable="true"] {
   </div>
  </div>
 </section>
-<section class="page" id="thanks"><div><div class="eyebrow" data-edit>✦ THANK YOU FOR YOUR TIME ✦</div><h2 data-edit>Thank You.</h2><p data-edit>좋은 이야기를 함께 만들어요.</p><a class="upload-label" href="#home" data-edit>처음으로 ↑</a></div></section>
+<section class="page" id="thanks">
+  <div>
+    <div class="eyebrow motion-blink-3s" data-edit>✦ THANK YOU FOR YOUR TIME ✦</div>
+    <h2 class="motion-pulse-3s" data-edit>Thank You.</h2>
+    <p class="motion-blink-3s" data-edit>좋은 이야기를 함께 만들어요.</p>
+    <a class="upload-label" href="#home" data-edit>처음으로 ↑</a>
+  </div>
+</section>
 
 <div class="edit-tools">
   <button class="tool-btn secondary" id="settingsToggle">⚙ 설정</button>
@@ -541,8 +586,24 @@ body:not(.editing) [contenteditable="true"] {
     if(s.font) {$('#fontSetting').value=s.font;document.documentElement.style.setProperty('--site-font',s.font);}
     if(s.speed) {$('#motionSpeed').value=s.speed;document.documentElement.style.setProperty('--motion-speed',s.speed+'s');$('#speedValue').textContent=s.speed+'초';}
     if(s.motion) $('#motionType').value=s.motion;
-    const title=$('.hero-content h1');
-    if(!elementStyles[title.dataset.styleId]?.motion){['motion-text','motion-blink','motion-slide','motion-pulse','motion-spin'].forEach(c=>title.classList.remove(c));const motion=s.motion||'float';if(motion!=='none')title.classList.add(motion==='float'?'motion-text':'motion-'+motion);}
+    const title = $('.hero-content h1');
+
+if (
+  title &&
+  !title.classList.contains('motion-slide-3s') &&
+  !elementStyles[title.dataset.styleId]?.motion
+) {
+  ['motion-text','motion-blink','motion-slide','motion-pulse','motion-spin']
+    .forEach(c => title.classList.remove(c));
+
+  const motion = s.motion || 'float';
+
+  if (motion !== 'none') {
+    title.classList.add(
+      motion === 'float' ? 'motion-text' : 'motion-' + motion
+    );
+  }
+}
     if(s.text){$('#textColor').value=s.text;document.documentElement.style.setProperty('--fg',s.text);}
     if(s.bg){$('#backgroundColor').value=s.bg;document.documentElement.style.setProperty('--bg',s.bg);$$('.page:not(.hero)').forEach(p=>{p.style.backgroundImage='none';p.style.backgroundColor=s.bg;});}
     if(s.showreelUrl){$('#showreelExternal').dataset.url=s.showreelUrl;$('#showreelExternal').href=safeUrl(s.showreelUrl);$('#showreelExternal').classList.remove('hidden');}
@@ -551,13 +612,47 @@ body:not(.editing) [contenteditable="true"] {
   }
   function persistSettings(){const s=readSettings();applySettings(s);localStorage.setItem('portfolioSettings_v1',JSON.stringify(s));}
   function motionClass(value){return value==='float'?'motion-text':value&&value!=='none'?'motion-'+value:'';}
-  function applyElementStyle(el,style={}){
-    ['motion-text','motion-blink','motion-slide','motion-pulse','motion-spin'].forEach(c=>el.classList.remove(c));
-    if(style.font)el.style.fontFamily=style.font;else el.style.removeProperty('font-family');
-    if(style.color)el.style.color=style.color;else el.style.removeProperty('color');
-    if(style.speed)el.style.setProperty('--motion-speed',style.speed+'s');else el.style.removeProperty('--motion-speed');
-    const cls=motionClass(style.motion);if(cls)el.classList.add(cls);
+function applyElementStyle(el, style = {}) {
+
+  // 저장된 개별 모션 설정이 있을 때만 기존 모션 교체
+  if (Object.prototype.hasOwnProperty.call(style, 'motion')) {
+
+    [
+      'motion-text',
+      'motion-blink',
+      'motion-slide',
+      'motion-pulse',
+      'motion-spin',
+      'motion-slide-3s',
+      'motion-pulse-3s',
+      'motion-blink-3s'
+    ].forEach(c => el.classList.remove(c));
+
+    const cls = motionClass(style.motion);
+
+    if (cls) {
+      el.classList.add(cls);
+    }
   }
+
+  if (style.font) {
+    el.style.fontFamily = style.font;
+  } else {
+    el.style.removeProperty('font-family');
+  }
+
+  if (style.color) {
+    el.style.color = style.color;
+  } else {
+    el.style.removeProperty('color');
+  }
+
+  if (style.speed) {
+    el.style.setProperty('--motion-speed', style.speed + 's');
+  } else {
+    el.style.removeProperty('--motion-speed');
+  }
+}
   function selectEditable(el){
     if(!editing||!el?.matches('[data-edit]'))return;selectedElement=el;
     selectedLayoutElement=el;
