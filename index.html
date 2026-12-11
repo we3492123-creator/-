@@ -283,10 +283,14 @@ body:not(.editing) [contenteditable="true"] {
   <!-- PAGE 02: 쇼릴 영상을 업로드하세요. -->
   <section class="page" id="showreel">
     <div class="showreel-layout">
-    <div class="section-head">
-      <div><div class="eyebrow" contenteditable="true" data-edit>02 / SELECTED REEL</div><h2 class="motion-pulse-3s" contenteditable="true" data-edit>Showreel</h2>
-      <p contenteditable="true" data-edit>브이로그, 무드 필름, AI 숏폼, AI 가상 광고까지 기획과 촬영, 색보정, 모션그래픽, 사운드 등 다양한 제작 과정을 거쳐 완성한 작업들을 담았습니다.</p>
-    </div>
+<div class="section-head">
+  <div>
+    <div class="eyebrow" contenteditable="true" data-edit>02 / SELECTED REEL</div>
+    <h2 class="motion-pulse-3s" contenteditable="true" data-edit>Showreel</h2>
+  </div>
+
+  <p contenteditable="true" data-edit>브이로그, 무드 필름, AI 숏폼, AI 가상 광고까지 기획과 촬영, 색보정, 모션그래픽, 사운드 등 다양한 제작 과정을 거쳐 완성한 작업들을 담았습니다.</p>
+</div>
     <div class="showreel-wrap">
     <div class="video-frame" id="showreelFrame">
         <iframe id="showreelYoutube" src="https://www.youtube.com/embed/WnlZt_Z4g7Q?rel=0&amp;playsinline=1" title="Showreel" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
@@ -303,12 +307,19 @@ body:not(.editing) [contenteditable="true"] {
 
   <!-- PAGE 03: 카드의 제목/설명은 편집 모드에서 수정하고, 각 카드에 이미지 또는 영상을 넣으세요. -->
   <section class="page" id="works">
-    <div class="works-title">
-      <div><div class="eyebrow" contenteditable="true" data-edit>03 / SELECTED PROJECTS</div><h2 class="motion-pulse-3s" contenteditable="true" data-edit>Works</h2>
-      <div class="filters" aria-label="작품 필터">
-        <button class="active" data-filter="all">All</button><button data-filter="editing">Video Editing</button><button data-filter="motion">Motion Graphics</button><button data-filter="ad">Commercial</button>
-      </div>
-    </div>
+<div class="works-title">
+  <div>
+    <div class="eyebrow" contenteditable="true" data-edit>03 / SELECTED PROJECTS</div>
+    <h2 class="motion-pulse-3s" contenteditable="true" data-edit>Works</h2>
+  </div>
+
+  <div class="filters" aria-label="작품 필터">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="editing">Video Editing</button>
+    <button data-filter="motion">Motion Graphics</button>
+    <button data-filter="ad">Commercial</button>
+  </div>
+</div>
     <div class="works-grid" id="worksGrid">
       <article class="work-card" data-category="editing">
         <div class="work-thumb">
