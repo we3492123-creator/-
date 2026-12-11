@@ -924,10 +924,10 @@ restoreKeyedText();
   });
   $('#toggleEdit')?.addEventListener('click', () => setEditMode(!editing));
   $('#topEditToggle').addEventListener('click', () => setEditMode(!editing));
-  $('#saveText').addEventListener('click', saveText);
+  $('#saveText')?.addEventListener('click', saveText);
   $('#topSave').addEventListener('click', saveText);
   $('#copyHtml').addEventListener('click', copyUpdatedHtml);
-  $('#resetText').addEventListener('click', () => {
+  $('#resetText')?.addEventListener('click', () => {
     if (confirm('저장된 텍스트, 작품 카드, 설정을 초기화할까요? 페이지를 새로고침하면 기본 구성으로 돌아갑니다.')) {
       ['portfolioText_v1','portfolioText_v2','portfolioWorks_v1','portfolioMediaRefs_v1','portfolioSettings_v1','portfolioElementStyles_v1','portfolioLayout_v1','portfolioHidden_v1','portfolioIcons_v1'].forEach(k=>localStorage.removeItem(k)); location.reload();
     }
@@ -978,7 +978,13 @@ applyWorkFilter('all');
   $('#elementSpeed').addEventListener('input',e=>updateSelectedStyle('speed',e.target.value));
   $('#deleteSelected').addEventListener('click',()=>{const el=selectedLayoutElement;if(!editing||!el){alert('편집 모드에서 삭제할 요소를 먼저 선택해주세요.');return;}const custom=el.closest('.custom-element');if(custom){custom.remove();selectedElement=null;selectedLayoutElement=null;}else{const id=el.dataset.layoutId;hiddenElements[id]=true;el.classList.add('user-hidden');}saveText(true);});
   $('#addElement').addEventListener('click',addCustomElement);
-  $('#restoreHidden').addEventListener('click',()=>{$$('[data-layout-id].user-hidden').forEach(el=>{hiddenElements[el.dataset.layoutId]=false;el.classList.remove('user-hidden');});saveText(true);});
+  $('#restoreHidden')?.addEventListener('click', () => {
+  $$('[data-layout-id].user-hidden').forEach(el => {
+    hiddenElements[el.dataset.layoutId] = false;
+    el.classList.remove('user-hidden');
+  });
+  saveText(true);
+});
   $('#elementIcon').addEventListener('input',e=>{const target=selectedLayoutElement?.matches('.skill-chip i')?selectedLayoutElement:selectedLayoutElement?.closest('.skill-chip')?.querySelector('i');if(!editing||!target)return;target.textContent=e.target.value;iconStyles[target.dataset.layoutId]=e.target.value;saveText(true);});
   $('#clearSelectedIcon').addEventListener('click',()=>{const target=selectedLayoutElement?.matches('.skill-chip i')?selectedLayoutElement:selectedLayoutElement?.closest('.skill-chip')?.querySelector('i');if(!editing||!target){alert('편집 모드에서 삭제할 스킬 아이콘을 먼저 선택해주세요.');return;}target.textContent='';iconStyles[target.dataset.layoutId]='';$('#elementIcon').value='';saveText(true);});
   $('#showreelPlay').addEventListener('click',e=>{e.stopPropagation();if(editing)return;const v=$('#showreelVideo'),external=$('#showreelExternal');if(v.dataset.mediaKey&&v.src)openVideo(v.currentSrc||v.src);else if(external.dataset.url&&openExternalVideo(external.dataset.url))return;else alert('먼저 쇼릴 썸네일과 영상 파일을 등록하거나 YouTube/Vimeo 영상 링크를 설정해주세요.');});
