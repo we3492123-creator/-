@@ -736,5 +736,68 @@
   setEditMode(false);
 })();
 </script>
+  <!-- 👇 기존 </script> 다음 줄 ~ </body> 바로 위에 추가 -->
+<script>
+(() => {
+  const modal = document.getElementById('videoModal');
+  const modalVideo = document.getElementById('modalVideo');
+  const modalFrame = document.getElementById('modalFrame');
+  const modalImage = document.getElementById('modalImage');
+  const closeModal = document.getElementById('closeModal');
+
+  function getYouTubeId(url = '') {
+    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/);
+    return match ? match[1] : '';
+  }
+
+  function openYouTubeModal(url) {
+    const id = getYouTubeId(url);
+    if (!id || !modal || !modalFrame) return;
+
+    modalVideo?.classList.add('hidden');
+    if (modalVideo) {
+      modalVideo.pause();
+      modalVideo.removeAttribute('src');
+    }
+    modalImage?.classList.add('hidden');
+    if (modalImage) modalImage.removeAttribute('src');
+
+    modalFrame.classList.remove('hidden');
+    modalFrame.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
+    modal.classList.remove('hidden');
+  }
+
+  function closeYouTubeModal() {
+    if (!modal) return;
+    modal.classList.add('hidden');
+    if (modalFrame) {
+      modalFrame.src = '';
+      modalFrame.classList.add('hidden');
+    }
+    if (modalVideo) {
+      modalVideo.pause();
+      modalVideo.removeAttribute('src');
+    }
+  }
+
+  document.getElementById('worksGrid')?.addEventListener('click', (e) => {
+    if (document.body.classList.contains('editing')) return;
+    const thumb = e.target.closest('.work-thumb');
+    if (!thumb) return;
+    const card = thumb.closest('.work-card');
+    const ytUrl = card?.dataset.youtube?.trim();
+    if (ytUrl) {
+      e.preventDefault();
+      openYouTubeModal(ytUrl);
+    }
+  });
+
+  closeModal?.addEventListener('click', closeYouTubeModal);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeYouTubeModal();
+  });
+})();
+</script>
+</body>
 </body>
 </html>
