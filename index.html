@@ -709,8 +709,6 @@ $('#removeShowreel')?.addEventListener('click', () => {
     if (imageUpload) imageUpload.value = '';
     saveText(true);
   });
-});
-
   function wireWorkCard(card) {
     if (!card.dataset.cardId) {const index=$$('.work-card',$('#worksGrid')).indexOf(card);card.dataset.cardId=index>=0?'work-'+String(index+1).padStart(2,'0'):'card-'+crypto.randomUUID();}
     const actions=$('.media-actions',card);const oldUpload=$('.work-upload',card);if(oldUpload)oldUpload.closest('label')?.remove();
