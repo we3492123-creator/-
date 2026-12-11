@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PORTFOLIO — Video Editing & Motion Graphics</title>
 <style>
-  :root { --bg:#1f1e1e; --fg:#cdf11e; --muted:#aaa7a1; --line:#393737; --accent:#cdf11e; --site-font:Arial; }
+:root {
+  --bg:#1f1e1e;
+  --fg:#cdf11e;
+  --muted:#aaa7a1;
+  --line:#393737;
+  --accent:#cdf11e;
+  --site-font:Arial;
+  --motion-speed:3s;
+}
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
   body { margin:0; background:var(--bg); color:var(--fg); font-family:Arial, "Noto Sans KR", sans-serif; }
@@ -36,6 +44,18 @@
 .hero-content { z-index:3; }
 .hero-bottom { z-index:3; }
   .motion-text { animation:floatText var(--motion-speed,3s) ease-in-out infinite alternate; }
+  /* 인라인 텍스트에도 transform 모션 적용 */
+span.motion-text,
+span.motion-slide,
+span.motion-pulse,
+span.motion-spin,
+a.motion-text,
+a.motion-slide,
+a.motion-pulse,
+a.motion-spin {
+  display: inline-block;
+  transform-origin: center;
+}
   @keyframes floatText { to { transform:translateY(-10px); letter-spacing:.015em; } }
   .about-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:30px; }
   .about-layout { display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.25fr);gap:clamp(28px,6vw,88px);align-items:start; }
@@ -161,8 +181,6 @@
 .hero-media:after { z-index:2; }
 .hero-content { z-index:3; }
 .hero-bottom { z-index:3; }
-  .motion-text { animation:floatText var(--motion-speed,3s) ease-in-out infinite alternate; }
-  @keyframes floatText { to { transform:translateY(-10px); letter-spacing:.015em; } }
   .about-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:30px; }
   .about-card { border:1px solid #414044;background:#ffffff08;padding:22px;min-height:135px; }
   .about-card strong { display:block;font:10px monospace;color:#aaa;margin-bottom:16px;letter-spacing:.12em; }
@@ -602,7 +620,7 @@ body:not(.editing) [contenteditable="true"] {
 
   frame.classList.remove('hidden');
 
-  // 영상 모달 열기
+  /* 영상 모달 열기 */
   $('#videoModal').classList.remove('hidden');
 }
   function openExternalVideo(value) {
@@ -616,7 +634,7 @@ body:not(.editing) [contenteditable="true"] {
   }
   function openImage(src) { const modal=$('#videoModal'),v=$('#modalVideo'),img=$('#modalImage');v.pause();v.removeAttribute('src');v.load();v.classList.add('hidden');$('#modalFrame').classList.add('hidden');$('#modalFrame').removeAttribute('src');img.src=src;img.classList.remove('hidden');modal.classList.remove('hidden'); }
   function closeVideo() { const v=$('#modalVideo'),frame=$('#modalFrame');v.pause();v.removeAttribute('src');v.load();frame.removeAttribute('src');frame.classList.add('hidden');$('#modalImage').removeAttribute('src');$('#modalImage').classList.add('hidden');v.classList.add('hidden');$('#videoModal').classList.add('hidden'); }
-  // 영상 모달 닫기
+  /* 영상 모달 닫기 */
 $('#closeModal')?.addEventListener('click', closeVideo);
 
 $('#videoModal')?.addEventListener('click', e => {
@@ -861,10 +879,39 @@ function ensurePortfolioWorks() {
 
 ensurePortfolioWorks();
 
-// 작품 카드를 생성한 다음 저장된 텍스트와 카드 정보를 복원
+/* 저장된 텍스트와 작품 정보 복원 */
 restoreText();
 
+/* 작품별 카테고리 강제 정규화 */
+const categoryById = {
+  'work-sagye': 'editing',
+  'work-diff': 'ad',
+  'work-la': 'editing',
+  'work-hellgate': 'motion'
+};
+
+const categoryByYoutubeId = {
+  'VGhzvkrxFuA': 'editing',
+  '7MYZQjj_kxs': 'ad',
+  'speA9yc-5sI': 'editing',
+  'QiuPio-M7QI': 'motion'
+};
+
+$$('.work-card').forEach(card => {
+  const category =
+    categoryById[card.dataset.cardId] ||
+    categoryByYoutubeId[card.dataset.youtubeId];
+
+  if (category) {
+    card.dataset.category = category;
+  }
+});
+
+/* 작품 카드 이벤트 연결 */
 $$('.work-card').forEach(wireWorkCard);
+
+setupEditableElements();
+restoreKeyedText();
 
 setupEditableElements();
 restoreKeyedText();
@@ -885,12 +932,37 @@ restoreKeyedText();
       ['portfolioText_v1','portfolioText_v2','portfolioWorks_v1','portfolioMediaRefs_v1','portfolioSettings_v1','portfolioElementStyles_v1','portfolioLayout_v1','portfolioHidden_v1','portfolioIcons_v1'].forEach(k=>localStorage.removeItem(k)); location.reload();
     }
   });
-  $$('.filters button').forEach(btn => btn.addEventListener('click', () => {
-    if(editing)return;
-    $$('.filters button').forEach(b => b.classList.toggle('active', b === btn));
-    const filter = btn.dataset.filter;
-    $$('.work-card').forEach(card => card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter));
-  }));
+/* WORKS CATEGORY FILTER */
+const filterButtons = $$('.filters [data-filter]');
+const worksGrid = $('#worksGrid');
+
+function applyWorkFilter(filter = 'all') {
+  if (!worksGrid) return;
+
+  filterButtons.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.filter === filter);
+  });
+
+  $$('.work-card', worksGrid).forEach(card => {
+    const category = card.dataset.category;
+    const show = filter === 'all' || category === filter;
+
+    card.classList.toggle('hidden', !show);
+  });
+}
+
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
+
+    if (editing) return;
+
+    applyWorkFilter(btn.dataset.filter);
+  });
+});
+
+// 처음 페이지를 열었을 때 전체 작품 표시
+applyWorkFilter('all');
   const navLinks = $$('.nav a');
   const sections = $$('.page');
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
