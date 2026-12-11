@@ -260,7 +260,7 @@
           <span class="play-center" aria-hidden="true">▶</span>
 </div>
         <div class="work-meta"><span contenteditable="true" data-edit></span><span contenteditable="true" data-edit></span></div>
-        <h3 contenteditable="true" data-edit>Harry Poter & DIFF</h3><p contenteditable="true" data-edit>Team Project · AI Spec AD (1m 31s)</p>
+        <h3 contenteditable="true" data-edit>Harry Potter & DIFF</h3><p contenteditable="true" data-edit>Team Project · AI Spec AD (1m 31s)</p>
       </article>
       <article class="work-card" data-category="editing">
         <div class="work-thumb">
@@ -722,7 +722,12 @@ $('#removeShowreel')?.addEventListener('click', () => {
     if (!$('.brief-file',card)) {const a=document.createElement('a');a.href='#';a.target='_blank';a.rel='noopener';a.className='brief-file hidden';a.textContent='PDF 기획서 보기 ↗';$('.work-links',card).prepend(a);}
     if (!$('.brief-upload',card)) {const label=document.createElement('label');label.className='upload-label';label.textContent='PDF 기획서 업로드';const input=document.createElement('input');input.type='file';input.accept='application/pdf,.pdf';input.className='brief-upload';label.appendChild(input);$('.work-links',card).appendChild(label);}
     if(card.dataset.youtubeUrl){const link=$('.external-link',card);link.dataset.url=card.dataset.youtubeUrl;link.href=safeUrl(card.dataset.youtubeUrl);link.textContent='YouTube에서 보기 ↗';link.classList.remove('hidden');}
-    if(card.dataset.briefUrl){const brief=$('.brief-file',card);brief.href=encodeURI(card.dataset.briefUrl);brief.textContent='기획안 PDF 보기 ↗';brief.classList.remove('hidden');}
+if (card.dataset.briefUrl) {
+  const brief = $('.brief-file', card);
+  brief.href = new URL(card.dataset.briefUrl, document.baseURI).href;
+  brief.textContent = '기획서 보기 ↗';
+  brief.classList.remove('hidden');
+}
     if (!$('.set-links',card)) { const b=document.createElement('button');b.className='small-btn set-links';b.textContent='외부 URL 설정';$('.media-actions',card).append(b); }
     $('.set-links',card).textContent='외부 URL 설정';
     const thumb = $('.work-thumb',card);
@@ -758,42 +763,94 @@ $('#removeShowreel')?.addEventListener('click', () => {
     $('.work-video-upload-input',card).addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('video/')){alert('영상 파일을 선택해주세요.');e.target.value='';return;}const video=$('.work-video',card);await clearLocalMedia(video);video.classList.add('hidden');await setLocalMedia(f,video);video.load();});
     $('.delete-work', card).addEventListener('click', async () => { await deleteCardMedia(card); card.remove(); saveText(true); });
   }
-  restoreText();
   restoreCustomElements();
-  function ensurePortfolioWorks(){
-    const projects = [
-      {
-        id:'work-sagye', category:'editing', youtubeId:'VGhzvkrxFuA', thumbnail:'./사계썸네일.png',
-        title:'사계 (Four Seasons)', tag:'', year:'',
-        description:'Personal Project · Emotional Mood Shorts (1m 3s)',
-        brief:'./사계 기획안.pdf'
-      },
-      {
-        id:'work-diff', category:'ad', youtubeId:'7MYZQjj_kxs', thumbnail:'./디프 썸네일.png',
-        title:'Harry Poter & DIFF', tag:'', year:'',
-        description:'Team Project · AI Spec AD (1m 31s)',
-        brief:'./해리포터&DIFF_광고기획서.pdf'
-      },
-      {
-        id:'work-la', category:'editing', youtubeId:'speA9yc-5sI', thumbnail:'./LA(ep.1).jpg',
-        title:'LA | EP.1', tag:'', year:'',
-        description:'Personal Project · Travel Vlog (6m 37s)',
-        brief:'./LA 기획안.pdf'
-      },
-      {
-        id:'work-hellgate', category:'motion', youtubeId:'QiuPio-M7QI', thumbnail:'./지옥의문.png',
-        title:'지옥의 문 (Hell Gate)', tag:'', year:'',
-        description:'Personal Project · AI Information Shorts (39s)',
-        brief:'./지옥의문 기획안.pdf'
-      }
-    ];
-    const grid=$('#worksGrid');
-  grid.innerHTML=projects.map((p,i)=>`<article class="work-card" data-category="${p.category}" data-card-id="${p.id}" data-youtube-id="${p.youtubeId}" data-thumbnail="${p.thumbnail}" data-youtube-url="https://www.youtube.com/watch?v=${p.youtubeId}" data-brief-url="${p.brief}"> <div class="work-thumb"><div class="thumb-placeholder">WORK 0${i+1}</div><img class="work-image hidden" alt="${p.title} 썸네일"><video class="work-video hidden" controls playsinline preload="metadata"></video></div> <div class="work-meta"><span contenteditable="true" data-edit>${p.tag}</span><span contenteditable="true" data-edit>${p.year}</span></div> <h3 contenteditable="true" data-edit>${p.title}</h3><p contenteditable="true" data-edit>${p.description}</p> <div class="media-actions"><button type="button" class="small-btn delete-work">카드 삭제</button></div> </article>`).join('');
-  }
-  ensurePortfolioWorks();
-  $$('.work-card').forEach(wireWorkCard);
-  setupEditableElements();
-  restoreKeyedText();
+
+function ensurePortfolioWorks() {
+  const projects = [
+    {
+      id: 'work-sagye',
+      category: 'editing',
+      youtubeId: 'VGhzvkrxFuA',
+      thumbnail: './사계썸네일.png',
+      title: '사계 (Four Seasons)',
+      description: 'Personal Project · Emotional Mood Shorts (1m 3s)',
+      brief: '사계 기획안.pdf'
+    },
+    {
+      id: 'work-diff',
+      category: 'ad',
+      youtubeId: '7MYZQjj_kxs',
+      thumbnail: './디프 썸네일.png',
+      title: 'Harry Potter & DIFF',
+      description: 'Team Project · AI Spec AD (1m 31s)',
+      brief: '해리포터&DIFF_광고기획서.pdf'
+    },
+    {
+      id: 'work-la',
+      category: 'editing',
+      youtubeId: 'speA9yc-5sI',
+      thumbnail: './LA(ep.1).jpg',
+      title: 'LA | EP.1',
+      description: 'Personal Project · Travel Vlog (6m 37s)',
+      brief: 'LA 기획안.pdf'
+    },
+    {
+      id: 'work-hellgate',
+      category: 'motion',
+      youtubeId: 'QiuPio-M7QI',
+      thumbnail: './지옥의문.png',
+      title: '지옥의 문 (Hell Gate)',
+      description: 'Personal Project · AI Information Shorts (39s)',
+      brief: '지옥의문 기획안.pdf'
+    }
+  ];
+  const grid = document.querySelector('#worksGrid');
+
+  grid.innerHTML = projects.map((p, i) => {
+    const briefUrl = '/-/' + encodeURIComponent(p.brief);
+
+    return `
+      <article class="work-card"
+        data-category="${p.category}"
+        data-card-id="${p.id}"
+        data-youtube-id="${p.youtubeId}"
+        data-thumbnail="${p.thumbnail}"
+        data-youtube-url="https://www.youtube.com/watch?v=${p.youtubeId}"
+        data-brief-url="${briefUrl}">
+
+        <div class="work-thumb">
+          <div class="thumb-placeholder">WORK 0${i + 1}</div>
+          <img class="work-image hidden" alt="${p.title} 썸네일">
+          <video class="work-video hidden" controls playsinline preload="metadata"></video>
+        </div>
+
+        <div class="work-meta">
+          <span contenteditable="true" data-edit>VIDEO EDITING</span>
+          <span contenteditable="true" data-edit>2026</span>
+        </div>
+
+        <h3 contenteditable="true" data-edit>${p.title}</h3>
+        <p contenteditable="true" data-edit>${p.description}</p>
+
+        <div class="media-actions">
+          <button type="button" class="small-btn delete-work">카드 삭제</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+
+ensurePortfolioWorks();
+
+// 작품 카드를 생성한 다음 저장된 텍스트와 카드 정보를 복원
+restoreText();
+
+$$('.work-card').forEach(wireWorkCard);
+
+setupEditableElements();
+restoreKeyedText();
+
   $('#addWork')?.addEventListener('click', () => {
     const card = $('#workTemplate').content.firstElementChild.cloneNode(true);
     $('#worksGrid').appendChild(card); wireWorkCard(card);
