@@ -599,6 +599,16 @@
   }
   function openImage(src) { const modal=$('#videoModal'),v=$('#modalVideo'),img=$('#modalImage');v.pause();v.removeAttribute('src');v.load();v.classList.add('hidden');$('#modalFrame').classList.add('hidden');$('#modalFrame').removeAttribute('src');img.src=src;img.classList.remove('hidden');modal.classList.remove('hidden'); }
   function closeVideo() { const v=$('#modalVideo'),frame=$('#modalFrame');v.pause();v.removeAttribute('src');v.load();frame.removeAttribute('src');frame.classList.add('hidden');$('#modalImage').removeAttribute('src');$('#modalImage').classList.add('hidden');v.classList.add('hidden');$('#videoModal').classList.add('hidden'); }
+  // 영상 모달 닫기
+$('#closeModal')?.addEventListener('click', closeVideo);
+
+$('#videoModal')?.addEventListener('click', e => {
+  if (e.target.id === 'videoModal') closeVideo();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeVideo();
+});
   async function deleteCardMedia(card) { for(const el of $$('.work-image,.work-video,.brief-file',card)) if(el.dataset.mediaKey){ const db=await dbPromise;db.transaction('files','readwrite').objectStore('files').delete(el.dataset.mediaKey); } }
   async function restoreMedia() {
     for(const el of $$('[data-media-key]')) { el.removeAttribute('src');if(el.tagName==='VIDEO'){el.pause();el.classList.add('hidden');}const file=await loadMedia(el.dataset.mediaKey).catch(()=>null); if(!file)continue;
@@ -813,7 +823,6 @@ $('#removeShowreel')?.addEventListener('click', () => {
   $('#showreelLinkSet').addEventListener('click',()=>{const url=prompt('쇼릴 외부 영상 URL을 입력하세요', $('#showreelExternal').dataset.url||'');if(url===null)return;$('#showreelExternal').dataset.url=url;$('#showreelExternal').href=safeUrl(url);$('#showreelExternal').classList.toggle('hidden',!url);persistSettings();});
   $('#showreelWidth').addEventListener('input',e=>{const value=e.target.value;$('.showreel-wrap').style.width=value+'%';$('#showreelWidthValue').textContent=value+'%';persistSettings();});
   $('#showreelHeight').addEventListener('input',e=>{const value=e.target.value;$('#showreelFrame').style.height=value+'vh';$('#showreelFrame').style.aspectRatio='auto';$('#showreelHeightValue').textContent=value+'vh';persistSettings();});
-  $('#closeModal').addEventListener('click',closeVideo);$('#videoModal').addEventListener('click',e=>{if(e.target.id==='videoModal')closeVideo();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo();});
   $('#resumeUpload').addEventListener('change',e=>{const f=e.target.files[0];if(f)setLocalMedia(f,$('#resumeLink'));});
   restoreMedia();
   try { applySettings(JSON.parse(localStorage.getItem('portfolioSettings_v1')||'{}')); }catch(e){}
