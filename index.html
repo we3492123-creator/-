@@ -788,12 +788,7 @@ $('#removeShowreel')?.addEventListener('click', () => {
       }
     ];
     const grid=$('#worksGrid');
-    grid.innerHTML=projects.map((p,i)=>`<article class="work-card" data-category="${p.category}" data-card-id="${p.id}" data-youtube-id="${p.youtubeId}" data-thumbnail="${p.thumbnail}" data-youtube-url="https://www.youtube.com/watch?v=${p.youtubeId}" data-brief-url="${p.brief}">
-      <div class="work-thumb"><div class="thumb-placeholder">WORK 0${i+1}</div><img class="work-image hidden" alt="${p.title} 썸네일"><video class="work-video hidden" controls playsinline preload="metadata"></video></div>
-      <div class="work-meta"><span contenteditable="true" data-edit>${p.tag}</span><span contenteditable="true" data-edit>${p.year}</span></div>
-      <h3 contenteditable="true" data-edit>${p.title}</h3><p contenteditable="true" data-edit>${p.description}</p>
-      <div class="media-actions"><button type="button" class="small-btn delete-work">카드 삭제</button></div>
-    </article>`).join('');
+  grid.innerHTML=projects.map((p,i)=>`<article class="work-card" data-category="${p.category}" data-card-id="${p.id}" data-youtube-id="${p.youtubeId}" data-thumbnail="${p.thumbnail}" data-youtube-url="https://www.youtube.com/watch?v=${p.youtubeId}" data-brief-url="${p.brief}"> <div class="work-thumb"><div class="thumb-placeholder">WORK 0${i+1}</div><img class="work-image hidden" alt="${p.title} 썸네일"><video class="work-video hidden" controls playsinline preload="metadata"></video></div> <div class="work-meta"><span contenteditable="true" data-edit>${p.tag}</span><span contenteditable="true" data-edit>${p.year}</span></div> <h3 contenteditable="true" data-edit>${p.title}</h3><p contenteditable="true" data-edit>${p.description}</p> <div class="media-actions"><button type="button" class="small-btn delete-work">카드 삭제</button></div> </article>`).join('');
   }
   ensurePortfolioWorks();
   $$('.work-card').forEach(wireWorkCard);
