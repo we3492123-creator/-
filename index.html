@@ -380,7 +380,9 @@
     editing = on;
     document.body.classList.toggle('editing', editing);
     $$('[data-edit]').forEach(el => el.setAttribute('contenteditable', editing ? 'true' : 'false'));
-    $('#toggleEdit').textContent = editing ? '편집 모드 종료' : '텍스트 편집 모드';
+    if ($('#toggleEdit')) {
+  $('#toggleEdit').textContent = editing ? '편집 모드 종료' : '텍스트 편집 모드';
+}
     $('#topEditToggle').textContent = editing ? '편집 종료' : '텍스트 편집';
   }
   function fileToDataUrl(file) {
@@ -723,7 +725,26 @@ $('#removeShowreel')?.addEventListener('click', () => {
     if (!$('.set-links',card)) { const b=document.createElement('button');b.className='small-btn set-links';b.textContent='외부 URL 설정';$('.media-actions',card).append(b); }
     $('.set-links',card).textContent='외부 URL 설정';
     const thumb = $('.work-thumb',card);
-    if(card.dataset.youtubeId&&!$('.work-image',card).dataset.mediaKey){const image=$('.work-image',card);image.src=card.dataset.thumbnail ? encodeURI(card.dataset.thumbnail) : `https://img.youtube.com/vi/${card.dataset.youtubeId}/hqdefault.jpg`;image.classList.remove('hidden');$('.thumb-placeholder',card).classList.add('hidden');}
+    if (card.dataset.youtubeId && !$('.work-image', card).dataset.mediaKey) {
+  const image = $('.work-image', card);
+  const placeholder = $('.thumb-placeholder', card);
+  const fallback = `https://img.youtube.com/vi/${card.dataset.youtubeId}/hqdefault.jpg`;
+
+  image.onerror = () => {
+    image.onerror = () => {
+      image.classList.add('hidden');
+      placeholder.classList.remove('hidden');
+    };
+    image.src = fallback;
+  };
+
+  image.src = card.dataset.thumbnail
+    ? encodeURI(card.dataset.thumbnail)
+    : fallback;
+
+  image.classList.remove('hidden');
+  placeholder.classList.add('hidden');
+}
     let play=$('.play-center',thumb);if(!play||play.tagName!=='BUTTON'){const button=document.createElement('button');button.type='button';button.className='play-center';button.setAttribute('aria-label','작품 영상 재생');button.textContent='▶';if(play)play.replaceWith(button);else thumb.appendChild(button);play=button;}
     play.addEventListener('click',e=>{e.stopPropagation();if(editing)return;const video=$('.work-video',card),external=$('.external-link',card);if(video.dataset.mediaKey&&video.src){openVideo(video.currentSrc||video.src);return;}if(external?.dataset.url&&external.dataset.url!==card.dataset.youtubeUrl&&openExternalVideo(external.dataset.url))return;if(card.dataset.youtubeId){openYouTube(card.dataset.youtubeId);return;}if(external?.dataset.url&&openExternalVideo(external.dataset.url))return;alert('먼저 썸네일과 영상 파일을 등록하거나 YouTube/Vimeo 영상 링크를 설정해주세요.');});
     $('.set-links',card)?.addEventListener('click', () => {
@@ -777,13 +798,13 @@ $('#removeShowreel')?.addEventListener('click', () => {
   $$('.work-card').forEach(wireWorkCard);
   setupEditableElements();
   restoreKeyedText();
-  $('#addWork').addEventListener('click', () => {
+  $('#addWork')?.addEventListener('click', () => {
     const card = $('#workTemplate').content.firstElementChild.cloneNode(true);
     $('#worksGrid').appendChild(card); wireWorkCard(card);
     setupEditableElements();
     if (editing) setEditMode(true);
   });
-  $('#toggleEdit').addEventListener('click', () => setEditMode(!editing));
+  $('#toggleEdit')?.addEventListener('click', () => setEditMode(!editing));
   $('#topEditToggle').addEventListener('click', () => setEditMode(!editing));
   $('#saveText').addEventListener('click', saveText);
   $('#topSave').addEventListener('click', saveText);
@@ -818,10 +839,10 @@ $('#removeShowreel')?.addEventListener('click', () => {
   $('#elementIcon').addEventListener('input',e=>{const target=selectedLayoutElement?.matches('.skill-chip i')?selectedLayoutElement:selectedLayoutElement?.closest('.skill-chip')?.querySelector('i');if(!editing||!target)return;target.textContent=e.target.value;iconStyles[target.dataset.layoutId]=e.target.value;saveText(true);});
   $('#clearSelectedIcon').addEventListener('click',()=>{const target=selectedLayoutElement?.matches('.skill-chip i')?selectedLayoutElement:selectedLayoutElement?.closest('.skill-chip')?.querySelector('i');if(!editing||!target){alert('편집 모드에서 삭제할 스킬 아이콘을 먼저 선택해주세요.');return;}target.textContent='';iconStyles[target.dataset.layoutId]='';$('#elementIcon').value='';saveText(true);});
   $('#showreelPlay').addEventListener('click',e=>{e.stopPropagation();if(editing)return;const v=$('#showreelVideo'),external=$('#showreelExternal');if(v.dataset.mediaKey&&v.src)openVideo(v.currentSrc||v.src);else if(external.dataset.url&&openExternalVideo(external.dataset.url))return;else alert('먼저 쇼릴 썸네일과 영상 파일을 등록하거나 YouTube/Vimeo 영상 링크를 설정해주세요.');});
-  $('#showreelLinkSet').addEventListener('click',()=>{const url=prompt('쇼릴 외부 영상 URL을 입력하세요', $('#showreelExternal').dataset.url||'');if(url===null)return;$('#showreelExternal').dataset.url=url;$('#showreelExternal').href=safeUrl(url);$('#showreelExternal').classList.toggle('hidden',!url);persistSettings();});
-  $('#showreelWidth').addEventListener('input',e=>{const value=e.target.value;$('.showreel-wrap').style.width=value+'%';$('#showreelWidthValue').textContent=value+'%';persistSettings();});
-  $('#showreelHeight').addEventListener('input',e=>{const value=e.target.value;$('#showreelFrame').style.height=value+'vh';$('#showreelFrame').style.aspectRatio='auto';$('#showreelHeightValue').textContent=value+'vh';persistSettings();});
-  $('#resumeUpload').addEventListener('change',e=>{const f=e.target.files[0];if(f)setLocalMedia(f,$('#resumeLink'));});
+  $('#showreelLinkSet')?.addEventListener('click',()=>{const url=prompt('쇼릴 외부 영상 URL을 입력하세요', $('#showreelExternal').dataset.url||'');if(url===null)return;$('#showreelExternal').dataset.url=url;$('#showreelExternal').href=safeUrl(url);$('#showreelExternal').classList.toggle('hidden',!url);persistSettings();});
+  $('#showreelWidth')?.addEventListener('input',e=>{const value=e.target.value;$('.showreel-wrap').style.width=value+'%';$('#showreelWidthValue').textContent=value+'%';persistSettings();});
+  $('#showreelHeight')?.addEventListener('input',e=>{const value=e.target.value;$('#showreelFrame').style.height=value+'vh';$('#showreelFrame').style.aspectRatio='auto';$('#showreelHeightValue').textContent=value+'vh';persistSettings();});
+  $('#resumeUpload')?.addEventListener('change',e=>{const f=e.target.files[0];if(f)setLocalMedia(f,$('#resumeLink'));});
   restoreMedia();
   try { applySettings(JSON.parse(localStorage.getItem('portfolioSettings_v1')||'{}')); }catch(e){}
   $('#showreelExternal').dataset.url='https://www.youtube.com/watch?v=WnlZt_Z4g7Q';
