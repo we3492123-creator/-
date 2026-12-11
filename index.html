@@ -23,8 +23,19 @@
   .topbar { position:fixed; z-index:20; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; padding:18px 4vw; background:linear-gradient(#050505dc,transparent); }
   .brand { font-size:12px; letter-spacing:.08em; font-weight:800; border:1px solid var(--fg); padding:5px 8px; transform:rotate(-3deg); }
   .nav { display:flex; gap:clamp(14px,3vw,38px); font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
-  .nav a { opacity:.72; transition:opacity .2s; }
-  .nav a:hover, .nav a.active { opacity:1; }
+  .nav a {
+  opacity: .72;
+  transition: opacity .2s, color .2s;
+}
+
+.nav a:hover {
+  opacity: 1;
+}
+
+.nav a.active {
+  color: #fff;
+  opacity: 1;
+}
   .page { min-height:100vh; padding:100px 5vw 54px; border-bottom:1px solid var(--line); position:relative; }
   .eyebrow { font:10px/1.5 monospace; letter-spacing:.14em; color:var(--muted); text-transform:uppercase; }
   h1,h2,h3,p { margin-top:0; }
@@ -252,17 +263,42 @@ body:not(.editing) [contenteditable="true"] {
   outline: none !important;
 }
 
+/* =================================
+   지정 텍스트 색상 : #e8f277
+================================= */
+
+.hero-sub,
+#showreel .section-head p,
+#showreel .note,
+#works .work-card p,
+#about .about-copy > p,
+#about .about-card span,
+#thanks .eyebrow,
+#thanks p {
+  color: #e8f277 !important;
+}
+
+
+/* =================================
+   링크 텍스트 색상 : #e1588e
+================================= */
+
+.work-links a,
+#showreelExternal {
+  color: #e1588e !important;
+}
+  
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand motion-blink-3s" href="#home" contenteditable="true" data-edit>SEULGI KIM / PORTFOLIO</a>
-  <nav class="nav" aria-label="주요 메뉴">
-    <a href="#home" class="active">01 HOME</a>
-    <a href="#showreel">02 Showreel</a>
-    <a href="#works">03 Works</a>
-    <a href="#about">04 About</a>
-  </nav>
+<nav class="nav" aria-label="주요 메뉴">
+  <a href="#home">01 HOME</a>
+  <a href="#showreel">02 SHOWREEL</a>
+  <a href="#works">03 WORKS</a>
+  <a href="#about">04 ABOUT</a>
+</nav>
 </header>
 
 <main>
@@ -272,7 +308,7 @@ body:not(.editing) [contenteditable="true"] {
     <div class="hero-content">
       <div class="eyebrow" contenteditable="true" data-edit>VIDEO EDITING · MOTION GRAPHICS</div>
       <h1 class="motion-slide-3s" contenteditable="true" data-edit>Cut<br>With Rhythm</h1>
-      <p class="hero-sub" contenteditable="true" data-edit>브랜드의 결을 살린 감각적인 모션과 스토리텔링으로 시선이 머무는 영상을 만듭니다.</p>
+      <p class="hero-sub" contenteditable="true" data-edit>브랜드의 결을 살린 감각적인 모션과<br>스토리텔링으로 시선이 머무는 영상을 만듭니다.</p>
       <div class="media-actions">
         <a class="upload-label" href="#works">작품 보러가기 ↘</a>
       </div>
@@ -289,7 +325,7 @@ body:not(.editing) [contenteditable="true"] {
     <h2 class="motion-pulse-3s" contenteditable="true" data-edit>Showreel</h2>
   </div>
 
-  <p contenteditable="true" data-edit>브이로그, 무드 필름, AI 숏폼, AI 가상 광고까지 기획과 촬영, 색보정, 모션그래픽, 사운드 등 다양한 제작 과정을 거쳐 완성한 작업들을 담았습니다.</p>
+  <p contenteditable="true" data-edit>브이로그, 무드 필름, AI 숏폼, AI 가상 광고까지<br>기획과 촬영, 색보정, 모션그래픽, 사운드 등 다양한 제작 과정을 거쳐 완성한 작업들을 담았습니다.</p>
 </div>
     <div class="showreel-wrap">
     <div class="video-frame" id="showreelFrame">
@@ -1070,11 +1106,14 @@ filterButtons.forEach(btn => {
 // 처음 페이지를 열었을 때 전체 작품 표시
 applyWorkFilter('all');
   const navLinks = $$('.nav a');
-  const sections = $$('.page');
-  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
-  }), {threshold:.45});
-  sections.forEach(s => observer.observe(s));
+
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.forEach(item => {
+      item.classList.toggle('active', item === link);
+    });
+  });
+});
   $('#settingsToggle').addEventListener('click',()=>$('#settingsPanel').classList.toggle('hidden'));
   ['fontSetting','motionType','textColor','backgroundColor'].forEach(id=>$('#'+id).addEventListener('input',persistSettings));
   $('#motionSpeed').addEventListener('input',()=>{ $('#speedValue').textContent=$('#motionSpeed').value+'초';persistSettings(); });
